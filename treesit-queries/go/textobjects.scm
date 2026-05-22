@@ -30,7 +30,7 @@
 ((function_declaration
    name: (identifier) @_name
    body: (block)? @test.inner) @test.outer
- (#match "^Test" @_name))
+ (#match? "^Test" @_name))
 
 ;; Additional queries
 

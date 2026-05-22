@@ -52,7 +52,7 @@
  ; the test function
  (function_item
    body: (_) @test.inner) @test.outer
- (#equal @_test_attribute "test"))
+ (#equal? @_test_attribute "test"))
 
 (array_expression
   (_) @entry.outer)
@@ -66,7 +66,7 @@
 ; Commonly used vec macro initializer is special cased
 (macro_invocation
   (identifier) @_id (token_tree (_) @entry.outer)
-  (#equal @_id "array"))
+  (#equal? @_id "array"))
 
 (enum_variant) @entry.outer
 

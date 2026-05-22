@@ -13,4 +13,4 @@
    name: (atom) @_name
    pattern: (arguments (_)? @parameter.inner)
    body: (_) @test.inner) @test.outer
- (#match "_test$" @_name))
+ (#match? "_test$" @_name))

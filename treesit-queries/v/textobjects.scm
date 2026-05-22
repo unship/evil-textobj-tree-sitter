@@ -4,7 +4,7 @@
 ((function_declaration
    name: (identifier) @_name
    body: (block)? @test.inner) @test.outer
- (#match "^test" @_name))
+ (#match? "^test" @_name))
 
 (function_literal
   body: (block)? @function.inner) @function.outer

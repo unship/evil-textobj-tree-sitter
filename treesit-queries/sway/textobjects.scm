@@ -49,4 +49,4 @@
  ; the test function
  (function_item
    body: (_) @test.inner) @test.outer
- (#equal @_test_attribute "test"))
+ (#equal? @_test_attribute "test"))

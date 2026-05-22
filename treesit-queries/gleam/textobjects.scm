@@ -8,4 +8,4 @@
 ((function
    name: (identifier) @_name
    body: (block) @test.inner) @test.outer
- (#match "_test$" @_name))
+ (#match? "_test$" @_name))

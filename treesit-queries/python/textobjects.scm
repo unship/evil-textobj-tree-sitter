@@ -20,7 +20,7 @@
 ((function_definition
    name: (identifier) @_name
    body: (block)? @test.inner) @test.outer
- (#match "^test_" @_name))
+ (#match? "^test_" @_name))
 
 (list
   (_) @entry.outer)
