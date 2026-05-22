@@ -63,3 +63,9 @@
 
 ; Test queries
 ; Not supported
+
+;;;; ported from queries/scala/textobjects.scm
+;;;; captures added: @conditional.inner @conditional.outer
+
+(case_clause
+  body: (_) @conditional.inner) @conditional.outer

@@ -36,3 +36,45 @@
 (tuple_pattern (_) @entry.outer)
 
 (define_field (_) @entry.inner) @entry.outer
+
+;;;; ported from queries/inko/textobjects.scm
+;;;; captures added: @loop.inner, @loop.outer, @conditional.inner, @conditional.outer, @call.outer, @call.inner, @return.inner, @return.outer, @block.inner, @block.outer, @number.inner, @assignment.lhs, @assignment.inner, @assignment.rhs, @assignment.outer
+
+(while
+  body: (block
+    .
+    "{"
+    _+ @loop.inner
+    "}")) @loop.outer
+
+(while
+  condition: (_) @conditional.inner)
+
+(if
+  alternative: (_
+    (_) @conditional.inner)?) @conditional.outer
+
+(call) @call.outer
+
+(call
+  arguments: (arguments
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(return
+  (_)? @return.inner) @return.outer
+
+(block
+  (_)? @block.inner) @block.outer
+
+[
+  (integer)
+  (float)
+] @number.inner
+
+(identifier_pattern
+  name: (_) @assignment.lhs
+  type: (_) @assignment.inner @assignment.rhs) @assignment.outer
+

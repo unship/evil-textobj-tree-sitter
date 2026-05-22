@@ -44,3 +44,136 @@
   )
   .
   (macro_argument_list) @test.inner) @test.outer
+
+;;;; ported from queries/julia/textobjects.scm
+;;;; captures added: block.inner, block.outer, conditional.inner, conditional.outer, loop.inner, loop.outer, call.inner, call.outer, assignment.lhs, assignment.inner, assignment.rhs, assignment.outer, regex.inner, regex.outer
+
+; Blocks
+(compound_statement) @block.outer
+
+(compound_statement
+  .
+  (_) @block.inner
+  (_)? @block.inner .)
+
+(quote_statement) @block.outer
+
+(quote_statement
+  .
+  (_) @block.inner
+  (_)? @block.inner .)
+
+(let_statement) @block.outer
+
+(let_statement
+  .
+  (_) @block.inner
+  (_)? @block.inner .)
+
+; Conditionals
+(if_statement
+  condition: (_) @conditional.inner) @conditional.outer
+
+(if_statement
+  alternative: (elseif_clause
+    condition: (_) @conditional.inner))
+
+((if_statement
+  condition: (_)
+  .
+  (_) @conditional.inner
+  (_)? @conditional.inner
+  .
+  [
+    "end"
+    (elseif_clause)
+    (else_clause)
+  ]) @conditional.outer
+  (elseif_clause
+    condition: (_)
+    .
+    (_) @conditional.inner
+    (_)? @conditional.inner .))
+
+(else_clause
+  .
+  (_) @conditional.inner
+  (_)? @conditional.inner .)
+
+; Loops
+(for_statement) @loop.outer
+
+(for_statement
+  .
+  (_) @loop.inner
+  (_)? @loop.inner .)
+
+(while_statement
+  condition: (_) @loop.inner) @loop.outer
+
+(while_statement
+  condition: (_)
+  .
+  (_) @loop.inner
+  (_)? @loop.inner .)
+
+; Calls
+(call_expression) @call.outer
+
+(call_expression
+  (argument_list
+    .
+    "("
+    .
+    (_) @call.inner
+    (_)? @call.inner
+    .
+    ")"))
+
+(macrocall_expression) @call.outer
+
+(macrocall_expression
+  (argument_list
+    .
+    "("
+    .
+    (_) @call.inner
+    (_)? @call.inner
+    .
+    ")"))
+
+(broadcast_call_expression) @call.outer
+
+(broadcast_call_expression
+  (argument_list
+    .
+    "("
+    .
+    (_) @call.inner
+    (_)? @call.inner
+    .
+    ")"))
+
+; Assignment
+(assignment
+  .
+  (_) @assignment.lhs
+  (_) @assignment.inner @assignment.rhs .) @assignment.outer
+
+(assignment
+  .
+  (_) @assignment.inner)
+
+(compound_assignment_expression
+  .
+  (_) @assignment.lhs
+  (_) @assignment.inner @assignment.rhs .) @assignment.outer
+
+(compound_assignment_expression
+  .
+  (_) @assignment.inner)
+
+; Regex
+((prefixed_string_literal
+  prefix: (identifier) @_prefix) @regex.inner @regex.outer
+  (#eq? @_prefix "r"))

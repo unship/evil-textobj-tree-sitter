@@ -91,3 +91,70 @@
   (selector (argument_part (arguments . (_) . (argument) @test.inner)))
 ) @test.outer
 
+;;;; ported from queries/dart/textobjects.scm
+;;;; captures added: @call.outer @call.inner @block.outer @conditional.inner @conditional.outer @loop.inner @loop.outer @statement.outer
+
+; call
+((identifier) @call.outer
+  .
+  (selector
+    (argument_part) @call.outer))
+
+((identifier)
+  .
+  (selector
+    (argument_part
+      (arguments
+        .
+        "("
+        _+ @call.inner
+        ")"))))
+
+; block
+(block) @block.outer
+
+; conditional
+(if_statement
+  [
+    condition: (_)
+    consequence: (_)
+    alternative: (_)?
+  ] @conditional.inner) @conditional.outer
+
+(switch_statement
+  body: (switch_block) @conditional.inner) @conditional.outer
+
+(conditional_expression
+  [
+    consequence: (_)
+    alternative: (_)
+  ] @conditional.inner) @conditional.outer
+
+; loop
+(for_statement
+  body: (block) @loop.inner) @loop.outer
+
+(while_statement
+  body: (block) @loop.inner) @loop.outer
+
+(do_statement
+  body: (block) @loop.inner) @loop.outer
+
+; statement
+[
+  (break_statement)
+  (do_statement)
+  (expression_statement)
+  (for_statement)
+  (if_statement)
+  (return_statement)
+  (switch_statement)
+  (while_statement)
+  (assert_statement)
+  ;(labeled_statement)
+  (yield_statement)
+  (yield_each_statement)
+  (continue_statement)
+  (try_statement)
+] @statement.outer
+

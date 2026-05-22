@@ -12,3 +12,10 @@
 
 (comment) @comment.outer
 (pod) @comment.outer
+
+;;;; ported from queries/perl/textobjects.scm
+;;;; captures added: regex.outer
+
+(quoted_regexp) @regex.outer
+
+(match_regexp) @regex.outer

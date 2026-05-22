@@ -51,3 +51,45 @@
 
 (for_statement
   body: (block) @loop.inner) @loop.outer
+
+;;;; ported from queries/go/textobjects.scm
+;;;; captures added: @block.inner, @block.outer, @statement.outer, @call.inner, @call.outer, @assignment.inner, @assignment.outer, @assignment.lhs, @assignment.rhs
+
+(_
+  (block) @block.inner) @block.outer
+
+(block
+  (_) @statement.outer)
+
+(call_expression) @call.outer
+
+(call_expression
+  arguments: (argument_list
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(short_var_declaration
+  left: (_) @assignment.lhs
+  right: (_) @assignment.rhs @assignment.inner) @assignment.outer
+
+(assignment_statement
+  left: (_) @assignment.lhs
+  right: (_) @assignment.rhs @assignment.inner) @assignment.outer
+
+(var_spec
+  name: (_) @assignment.lhs
+  value: (_) @assignment.rhs @assignment.inner) @assignment.outer
+
+(var_spec
+  name: (_) @assignment.inner
+  type: (_)) @assignment.outer
+
+(const_spec
+  name: (_) @assignment.lhs
+  value: (_) @assignment.rhs @assignment.inner) @assignment.outer
+
+(const_spec
+  name: (_) @assignment.inner
+  type: (_)) @assignment.outer

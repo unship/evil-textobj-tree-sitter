@@ -61,3 +61,11 @@
     )
   )
 )
+
+;;;; ported from queries/elm/textobjects.scm
+;;;; captures added: conditional.inner, conditional.outer
+
+; Conditionals
+(if_else_expr
+  exprList: (_)
+  exprList: (_) @conditional.inner) @conditional.outer

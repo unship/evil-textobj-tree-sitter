@@ -21,3 +21,13 @@
 (comment)+ @comment.outer
 
 (multiline_comment) @comment.outer
+
+;;;; ported from queries/swift/textobjects.scm
+;;;; captures added: call.inner, call.outer
+
+(call_suffix
+  (value_arguments
+    .
+    "("
+    _+ @call.inner
+    ")")) @call.outer

@@ -22,3 +22,29 @@
 (decl/function
 	(infix
 		(pattern) @parameter.inner))
+
+;;;; ported from queries/haskell/textobjects.scm
+;;;; captures added: call.inner, call.outer, conditional.outer, loop.inner, loop.outer, parameter.outer
+
+(apply
+  .
+  function: (_)
+  _+ @call.inner) @call.outer
+
+(expression/conditional) @conditional.outer
+
+; e.g. forM [1..10] $ \i -> do...
+(infix
+  (apply
+    (name) @_name
+    (#eq? @_name "for"))
+  (operator) @_op
+  (#eq? @_op "$")
+  (lambda
+    (_)
+    (_) @loop.inner)) @loop.outer
+
+; e.g. func x
+(function
+  (patterns
+    (_) @parameter.outer))

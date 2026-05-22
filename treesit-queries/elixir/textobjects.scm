@@ -33,3 +33,62 @@
  (#match? "^(test|describe)$" @_keyword)) @test.outer
 
 (comment)+ @comment.outer @comment.inner
+
+;;;; ported from queries/elixir/textobjects.scm
+;;;; captures added: block.inner, block.outer, parameter.outer, regex.inner, regex.outer
+
+; Block Objects
+([
+  (do_block
+    "do"
+    _+ @block.inner
+    "end")
+  (do_block
+    "do"
+    .
+    ((_) @block.inner) @block.inner
+    .
+    "end")
+]) @block.outer
+
+(call
+  target: ((identifier) @_identifier
+    (#match? @_identifier "^(def|defmacro|defmacrop|defn|defnp|defp)$"))
+  (arguments
+    [
+      (call
+        [
+          (arguments
+            (_) @parameter.inner @parameter.outer
+            .
+            "," @parameter.outer)
+          (arguments
+            ((_) @parameter.inner @parameter.outer) @parameter.outer .)
+        ])
+      (binary_operator
+        left: (call
+          [
+            (arguments
+              (_) @parameter.inner @parameter.outer
+              .
+              "," @parameter.outer)
+            (arguments
+              ((_) @parameter.inner @parameter.outer) @parameter.outer .)
+          ]))
+    ])
+  [
+    (do_block
+      "do"
+      _+ @function.inner
+      "end")
+    (do_block
+      "do"
+      .
+      ((_) @function.inner) @function.inner
+      .
+      "end")
+  ]) @function.outer
+
+; Regex Objects
+(sigil
+  (quoted_content) @regex.inner) @regex.outer
