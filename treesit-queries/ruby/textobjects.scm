@@ -54,3 +54,19 @@
 
 (symbol_array
   (_) @entry.outer)
+
+;;;; ported from queries/ruby/textobjects.scm
+;;;; captures added: block.inner, block.outer, regex.inner, regex.outer
+
+(block
+  body: (block_body) @block.inner)
+
+(block) @block.outer
+
+(do_block
+  body: (body_statement) @block.inner)
+
+(do_block) @block.outer
+
+(regex
+  (string_content) @regex.inner) @regex.outer

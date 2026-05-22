@@ -26,3 +26,27 @@
 
 (comment) @comment.inner
 (comment)+ @comment.outer
+
+;;;; ported from queries/gdscript/textobjects.scm
+;;;; captures added: conditional.inner, conditional.outer, loop.inner, loop.outer
+
+(if_statement
+  body: (_) @conditional.inner) @conditional.outer
+
+(if_statement
+  alternative: (_
+    (_) @conditional.inner)?) @conditional.outer
+
+(if_statement
+  condition: (_) @conditional.inner)
+
+[
+  (for_statement)
+  (while_statement)
+] @loop.outer
+
+(while_statement
+  body: (_) @loop.inner)
+
+(for_statement
+  body: (_) @loop.inner)

@@ -97,3 +97,55 @@
 
 (if_expression
   consequence: (_) @conditional.inner) @conditional.outer
+
+;;;; ported from queries/rust/textobjects.scm
+;;;; captures added: @block.inner, @block.outer, @call.inner, @call.outer, @return.inner, @return.outer, @statement.outer, @number.inner, @assignment.inner, @assignment.outer, @assignment.lhs, @assignment.rhs
+
+(block
+  (_)* @block.inner) @block.outer
+
+(unsafe_block
+  (_)* @block.inner) @block.outer
+
+(macro_invocation) @call.outer
+
+(macro_invocation
+  (token_tree
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(call_expression) @call.outer
+
+(call_expression
+  arguments: (arguments
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(return_expression
+  (_)? @return.inner) @return.outer
+
+(block
+  (_) @statement.outer)
+
+[
+  (integer_literal)
+  (float_literal)
+] @number.inner
+
+(let_declaration
+  pattern: (_) @assignment.lhs
+  value: (_) @assignment.inner @assignment.rhs) @assignment.outer
+
+(let_declaration
+  pattern: (_) @assignment.inner)
+
+(assignment_expression
+  left: (_) @assignment.lhs
+  right: (_) @assignment.inner @assignment.rhs) @assignment.outer
+
+(assignment_expression
+  left: (_) @assignment.inner)

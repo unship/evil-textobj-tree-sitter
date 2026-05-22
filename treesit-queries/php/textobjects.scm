@@ -50,3 +50,147 @@
 [
   (enum_case)
 ] @entry.outer @entry.movement
+
+;;;; ported from queries/php/textobjects.scm
+;;;; captures added: loop.inner, loop.outer, conditional.inner, conditional.outer, block.inner, block.outer, call.inner, call.outer, statement.outer
+
+; loops
+(for_statement
+  (compound_statement
+    .
+    "{"
+    _+ @loop.inner
+    "}"))
+
+(for_statement) @loop.outer
+
+(foreach_statement
+  body: (compound_statement
+    .
+    "{"
+    _+ @loop.inner
+    "}"))
+
+(foreach_statement) @loop.outer
+
+(while_statement
+  body: (compound_statement
+    .
+    "{"
+    _+ @loop.inner
+    "}"))
+
+(while_statement) @loop.outer
+
+(do_statement
+  body: (compound_statement
+    .
+    "{"
+    _+ @loop.inner
+    "}"))
+
+(do_statement) @loop.outer
+
+; conditionals
+(switch_statement
+  body: (switch_block
+    .
+    "{"
+    _+ @conditional.inner
+    "}"))
+
+(switch_statement) @conditional.outer
+
+(if_statement
+  body: (compound_statement
+    .
+    "{"
+    _+ @conditional.inner
+    "}"))
+
+(if_statement) @conditional.outer
+
+(else_clause
+  body: (compound_statement
+    .
+    "{"
+    _+ @conditional.inner
+    "}"))
+
+(else_if_clause
+  body: (compound_statement
+    .
+    "{"
+    _+ @conditional.inner
+    "}"))
+
+; blocks
+(_
+  (switch_block) @block.inner) @block.outer
+
+; call
+(function_call_expression) @call.outer
+
+(member_call_expression) @call.outer
+
+(nullsafe_member_call_expression) @call.outer
+
+(scoped_call_expression) @call.outer
+
+(function_call_expression
+  arguments: (arguments
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(member_call_expression
+  arguments: (arguments
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(nullsafe_member_call_expression
+  arguments: (arguments
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+(scoped_call_expression
+  arguments: (arguments
+    .
+    "("
+    _+ @call.inner
+    ")"))
+
+; statement
+[
+  (expression_statement)
+  (declare_statement)
+  (return_statement)
+  (namespace_use_declaration)
+  (namespace_definition)
+  (if_statement)
+  (empty_statement)
+  (switch_statement)
+  (while_statement)
+  (do_statement)
+  (for_statement)
+  (foreach_statement)
+  (goto_statement)
+  (continue_statement)
+  (break_statement)
+  (try_statement)
+  (echo_statement)
+  (unset_statement)
+  (const_declaration)
+  (function_definition)
+  (class_declaration)
+  (interface_declaration)
+  (trait_declaration)
+  (enum_declaration)
+  (global_declaration)
+  (function_static_declaration)
+] @statement.outer

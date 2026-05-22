@@ -43,3 +43,24 @@
 
 (lambda_parameters
   ((_) @parameter.inner . ","? @parameter.outer) @parameter.outer)
+
+;;;; ported from queries/kotlin/textobjects.scm
+;;;; captures added: @conditional.inner @conditional.outer @loop.inner @loop.outer @number.inner
+
+(if_expression
+  (control_structure_body) @conditional.inner) @conditional.outer
+
+(when_expression
+  (when_entry) @conditional.inner) @conditional.outer
+
+[
+  (for_statement
+    (control_structure_body) @loop.inner)
+  (while_statement
+    (control_structure_body) @loop.inner)
+] @loop.outer
+
+[
+  (integer_literal)
+  (real_literal)
+] @number.inner

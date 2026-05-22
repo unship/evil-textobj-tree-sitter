@@ -20,3 +20,51 @@
 (union_declaration (identifier) "::") @class.outer
 (bit_field_declaration (identifier) "::") @class.outer
 (const_declaration (identifier) "::" [(array_type) (distinct_type) (bit_set_type) (pointer_type)]) @class.outer
+
+;;;; ported from queries/odin/textobjects.scm
+;;;; captures added: return.outer, return.inner, call.outer, call.inner, block.outer, block.inner, class.inner, assignment.lhs, assignment.rhs, assignment.inner, assignment.outer, attribute.inner, attribute.outer, number.inner
+
+(return_statement
+  (_)? @return.inner) @return.outer
+
+(member_expression
+  (call_expression)) @call.outer
+
+(call_expression
+  function: (_)
+  .
+  argument: (_) @call.inner
+  argument: (_) @call.inner .)
+
+(block
+  .
+  "{"
+  _+ @block.inner
+  "}") @block.outer
+
+(struct_declaration
+  "{"
+  _+ @class.inner
+  "}") @class.outer
+
+(union_declaration
+  "{"
+  _+ @class.inner
+  "}") @class.outer
+
+(enum_declaration
+  "{"
+  _+ @class.inner
+  "}") @class.outer
+
+(assignment_statement
+  .
+  (_) @assignment.lhs
+  (_) @assignment.lhs
+  .
+  (_) @assignment.rhs @assignment.inner .) @assignment.outer
+
+(attribute
+  (_) @attribute.inner) @attribute.outer
+
+(number) @number.inner

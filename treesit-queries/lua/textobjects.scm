@@ -16,3 +16,13 @@
 
 (table_constructor
   (field (_) @entry.inner) @entry.outer)
+
+;;;; ported from queries/lua/textobjects.scm
+;;;; captures added: block.inner, block.outer, call.outer
+
+; block
+(_
+  (block) @block.inner) @block.outer
+
+; call
+(function_call) @call.outer

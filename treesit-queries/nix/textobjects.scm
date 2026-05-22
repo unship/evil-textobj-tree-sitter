@@ -10,3 +10,12 @@
 (binding
   (_) @entry.inner) @entry.outer
 
+;;;; ported from queries/nix/textobjects.scm
+;;;; captures added: conditional.inner, conditional.outer, number.inner
+(if_expression
+  (_) @conditional.inner) @conditional.outer
+
+[
+  (integer_expression)
+  (float_expression)
+] @number.inner
