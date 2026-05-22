@@ -21,7 +21,7 @@
 ((ui_binding
   name: (identifier) @_name
   value: (_) @function.outer @function.inner)
-  (#match "^on[A-Z].*" @_name))
+  (#match? "^on[A-Z].*" @_name))
 
 ; e.g.
 ; Component.onCompleted: {
@@ -46,4 +46,4 @@
 ((ui_object_definition
   type_name: (identifier) @_name
   initializer: (_) @test.inner) @test.outer
-  (#equal @_name "TestCase"))
+  (#equal? @_name "TestCase"))

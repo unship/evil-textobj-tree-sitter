@@ -9,8 +9,8 @@
 (call
   receiver: (constant) @class_const
   method: (identifier) @class_method
-  (#match "Class" @class_const)
-  (#match "new" @class_method)
+  (#match? "Class" @class_const)
+  (#match? "new" @class_method)
   (do_block (_)+ @class.inner)) @class.outer
   
 (module

@@ -8,7 +8,7 @@
 ((procedure_declaration
   (attributes (attribute "@" "(" (identifier) @attr_name ")"))
   (identifier) (procedure (block) @test.inner)) @test.outer
- (#match "test" @attr_name))
+ (#match? "test" @attr_name))
 
 (comment) @comment.inner
 (comment)+ @comment.outer

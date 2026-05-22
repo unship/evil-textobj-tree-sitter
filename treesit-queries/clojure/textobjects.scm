@@ -5,14 +5,14 @@
   .
   (sym_lit)
   (_)* @function.inner
-  (#match "^(defn|defn-|defmacro|defmethod|defmulti|definline)$" @_keyword)) @function.outer
+  (#match? "^(defn|defn-|defmacro|defmethod|defmulti|definline)$" @_keyword)) @function.outer
 
 ; Anonymous functions (fn)
 (list_lit
   .
   (sym_lit) @_fn
   (_)* @function.inner
-  (#match "^fn$" @_fn)) @function.outer
+  (#match? "^fn$" @_fn)) @function.outer
 
 ; Anonymous function shorthand #()
 (anon_fn_lit
@@ -25,7 +25,7 @@
   .
   (sym_lit)
   (_)* @class.inner
-  (#match "^(deftype|defrecord|defprotocol|definterface|defstruct)$" @_keyword)) @class.outer
+  (#match? "^(deftype|defrecord|defprotocol|definterface|defstruct)$" @_keyword)) @class.outer
 
 ; Test definitions (deftest)
 (list_lit
@@ -34,7 +34,7 @@
   .
   (sym_lit)
   (_)* @test.inner
-  (#match "^deftest$" @_keyword)) @test.outer
+  (#match? "^deftest$" @_keyword)) @test.outer
 
 ; Function parameters in vectors
 (vec_lit
@@ -68,4 +68,4 @@
   .
   (sym_lit) @_comment
   (_)* @comment.inner
-  (#match "^comment$" @_comment)) @comment.outer
+  (#match? "^comment$" @_comment)) @comment.outer
